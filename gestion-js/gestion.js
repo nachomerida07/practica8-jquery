@@ -10,12 +10,13 @@ document.addEventListener("DOMContentLoaded", function () {
         tarjeta.classList.add("tarjeta");
         tarjeta.style.backgroundColor = colorActual;
 
+        // alt vacío: el nombre ya aparece debajo y así no se lee dos veces
         const img = document.createElement("img");
         img.src = "../img/" + animal.img;
-        img.alt = animal.nombre;
+        img.alt = "";
         tarjeta.appendChild(img);
 
-        const nombre = document.createElement("p");
+        const nombre = document.createElement("h3");
         nombre.classList.add("nombre");
         nombre.textContent = animal.nombre;
         tarjeta.appendChild(nombre);
@@ -24,17 +25,26 @@ document.addEventListener("DOMContentLoaded", function () {
         botones.classList.add("botones");
 
         const cambiar = document.createElement("button");
+        cambiar.type = "button";
         cambiar.classList.add("cambiar");
         cambiar.textContent = "Cambiar";
         botones.appendChild(cambiar);
 
         const borrar = document.createElement("button");
+        borrar.type = "button";
         borrar.classList.add("borrar");
         borrar.textContent = "Borrar";
         botones.appendChild(borrar);
 
         tarjeta.appendChild(botones);
+        ponerEtiquetas(tarjeta, animal.nombre);
         return tarjeta;
+    }
+
+    // ARIA: cada botón dice a qué animal afecta (si no, todos se leen igual)
+    function ponerEtiquetas(tarjeta, nombre) {
+        tarjeta.querySelector(".cambiar").setAttribute("aria-label", "Cambiar imagen de " + nombre);
+        tarjeta.querySelector(".borrar").setAttribute("aria-label", "Borrar " + nombre);
     }
 
     // Cambia el tema de toda la página con tonos del color elegido (extra)
@@ -56,7 +66,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Cambiar el color de fondo de todos los elementos
-    document.getElementById("btnColor").addEventListener("click", function () {
+    document.getElementById("formulario").addEventListener("submit", function (e) {
+        e.preventDefault();
         colorActual = inputColor.value;
         document.querySelectorAll(".tarjeta").forEach(function (tarjeta) {
             tarjeta.style.backgroundColor = colorActual;
@@ -89,8 +100,8 @@ document.addEventListener("DOMContentLoaded", function () {
             const img = tarjeta.querySelector("img");
             const animal = animalAleatorio(nombre.textContent);
             img.src = "../img/" + animal.img;
-            img.alt = animal.nombre;
             nombre.textContent = animal.nombre;
+            ponerEtiquetas(tarjeta, animal.nombre);
         }
 
         if (e.target.classList.contains("borrar")) {

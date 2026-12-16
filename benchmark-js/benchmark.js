@@ -50,13 +50,25 @@ document.addEventListener("DOMContentLoaded", function () {
         mensaje.textContent = "Has pulsado antes de que se pusiera rojo. Pulsa para volver a intentarlo";
     }
 
-    pantalla.addEventListener("mousedown", function () {
+    function pulsar() {
         if (estado === "inicial" || estado === "final") {
             empezarEspera();
         } else if (estado === "esperando") {
             mostrarFallo();
         } else if (estado === "rojo") {
             mostrarResultado();
+        }
+    }
+
+    pantalla.addEventListener("mousedown", pulsar);
+
+    // Accesibilidad: también se puede usar con el teclado
+    pantalla.addEventListener("keydown", function (e) {
+        if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            if (!e.repeat) {
+                pulsar();
+            }
         }
     });
 });

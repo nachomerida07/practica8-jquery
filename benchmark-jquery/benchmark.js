@@ -47,13 +47,25 @@ $(document).ready(function () {
         $mensaje.text("Has pulsado antes de que se pusiera rojo. Pulsa para volver a intentarlo");
     }
 
-    $pantalla.on("mousedown", function () {
+    function pulsar() {
         if (estado === "inicial" || estado === "final") {
             empezarEspera();
         } else if (estado === "esperando") {
             mostrarFallo();
         } else if (estado === "rojo") {
             mostrarResultado();
+        }
+    }
+
+    $pantalla.on("mousedown", pulsar);
+
+    // Accesibilidad: también se puede usar con el teclado
+    $pantalla.on("keydown", function (e) {
+        if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            if (!e.originalEvent.repeat) {
+                pulsar();
+            }
         }
     });
 });

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zoo de colores: elige un color, añade, cambia y borra animales. Práctica de JavaScript.">
     <title>Gestión de elementos - JS</title>
     <link rel="stylesheet" href="../css/gestion.css">
 </head>
@@ -14,16 +15,16 @@
 
     <main>
         <h2>Formulario</h2>
-        <form class="formulario" id="formulario">
+        <form class="formulario" id="formulario" aria-label="Opciones de los elementos">
             <label for="color">Selecciona un color:</label>
             <input type="color" id="color" value="#e9a23b">
-            <button type="button" id="btnColor">Cambiar color de fondo</button>
+            <button type="submit" id="btnColor">Cambiar color de fondo</button>
             <button type="button" id="btnAnadir">Añadir más elementos</button>
             <button type="button" id="btnReset" class="secundario">Resetear</button>
         </form>
 
         <h2>Elementos</h2>
-        <div id="elementos"></div>
+        <div id="elementos" aria-live="polite"></div>
     </main>
 
     <footer>

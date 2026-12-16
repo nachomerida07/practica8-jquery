@@ -29,7 +29,7 @@ nav a {
 }
 
 nav a:hover {
-    color: #2b87d1;
+    color: #1f6fb5;
 }
 
 /* Zona que se pulsa */
@@ -44,8 +44,17 @@ nav a:hover {
     color: white;
     cursor: pointer;
     user-select: none;
-    background-color: #2b87d1;
+    background-color: #1f6fb5;
     transition: background-color 0.15s;
+}
+
+#pantalla:focus-visible {
+    outline: 4px solid #ffd23f;
+    outline-offset: -6px;
+}
+
+.marca {
+    margin-right: 18px;
 }
 
 #pantalla svg {
@@ -75,7 +84,7 @@ nav a:hover {
 }
 
 #pantalla.fallo {
-    background-color: #2b87d1;
+    background-color: #1f6fb5;
 }
 
 /* Información de abajo */

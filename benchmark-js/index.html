@@ -3,19 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prueba de tiempo de reacción inspirada en Human Benchmark.">
     <title>Human Benchmark - JS</title>
     <link rel="stylesheet" href="../css/benchmark.css">
 </head>
 <body>
-    <nav>
+    <nav aria-label="Menú principal">
         <div>
-            <a href="../index.html">⚡ Human Benchmark</a>
+            <span class="marca">⚡ Human Benchmark</span>
             <a href="../index.html">Inicio</a>
         </div>
         <div>Versión JavaScript</div>
     </nav>
 
-    <div id="pantalla">
+    <main>
+    <div id="pantalla" tabindex="0" aria-live="polite" aria-describedby="ayuda">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
         <h1 id="titulo">Tiempo de reacción</h1>
         <p id="mensaje">Cuando la pantalla se ponga roja, pulsa lo más rápido que puedas.<br>Pulsa en cualquier sitio para empezar.</p>
@@ -23,8 +25,10 @@
 
     <div class="info">
         <h2>Sobre la prueba</h2>
+        <p id="ayuda">Se usa con el ratón o con las teclas Espacio o Enter.</p>
         <p>Mide cuánto tardas en reaccionar. Tras pulsar, espera a que la pantalla se ponga roja y vuelve a pulsar. Si pulsas antes de tiempo, la prueba cuenta como fallo.</p>
     </div>
+    </main>
 
     <script src="benchmark.js"></script>
 </body>

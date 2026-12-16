@@ -22,7 +22,7 @@ body {
 }
 
 header {
-    background: linear-gradient(135deg, var(--oscuro), var(--medio));
+    background: linear-gradient(135deg, var(--oscuro), hsl(var(--h) var(--s) 35%));
     color: white;
     padding: 24px 16px;
     text-align: center;
@@ -95,6 +95,14 @@ button:hover {
     filter: brightness(125%);
 }
 
+/* Foco visible para quien usa el teclado */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 2px;
+}
+
 button.secundario {
     background-color: var(--claro);
     color: var(--texto);
@@ -127,12 +135,15 @@ button.secundario {
     display: block;
 }
 
+/* Nombre en una etiqueta blanca: buen contraste con cualquier color de fondo */
 .tarjeta .nombre {
+    display: inline-block;
     margin: 0 0 12px;
+    padding: 2px 14px;
+    border-radius: 999px;
     font-size: 1.2rem;
-    font-weight: bold;
-    color: white;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #222;
 }
 
 .tarjeta .botones {
