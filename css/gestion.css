@@ -1,0 +1,163 @@
+/* Tema de la página: el tono (--h) y la saturación (--s) salen del color elegido */
+:root {
+    --h: 40;
+    --s: 75%;
+    --fondo: hsl(var(--h) var(--s) 96%);
+    --claro: hsl(var(--h) var(--s) 88%);
+    --medio: hsl(var(--h) var(--s) 55%);
+    --oscuro: hsl(var(--h) var(--s) 25%);
+    --texto: hsl(var(--h) 30% 15%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    transition: background-color 0.5s;
+}
+
+header {
+    background: linear-gradient(135deg, var(--oscuro), var(--medio));
+    color: white;
+    padding: 24px 16px;
+    text-align: center;
+    transition: background 0.5s;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+header p {
+    margin: 6px 0 0;
+    opacity: 0.9;
+}
+
+header a {
+    color: white;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+h2 {
+    color: var(--oscuro);
+    border-bottom: 3px solid var(--medio);
+    padding-bottom: 6px;
+}
+
+/* Formulario */
+.formulario {
+    background-color: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.formulario label {
+    font-weight: bold;
+}
+
+.formulario input[type="color"] {
+    width: 50px;
+    height: 36px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    background-color: var(--oscuro);
+    color: white;
+    transition: filter 0.2s;
+}
+
+button:hover {
+    filter: brightness(125%);
+}
+
+button.secundario {
+    background-color: var(--claro);
+    color: var(--texto);
+}
+
+/* Elementos */
+#elementos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.tarjeta {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    transition: background-color 0.5s, transform 0.2s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+}
+
+.tarjeta img {
+    width: 70%;
+    height: 150px;
+    object-fit: contain;
+    margin: 20px auto 8px;
+    display: block;
+}
+
+.tarjeta .nombre {
+    margin: 0 0 12px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.tarjeta .botones {
+    display: flex;
+}
+
+.tarjeta .botones button {
+    flex: 1;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: var(--texto);
+}
+
+.tarjeta .botones button.borrar {
+    background-color: rgba(0, 0, 0, 0.55);
+    color: white;
+}
+
+footer {
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 16px;
+    color: var(--oscuro);
+}
+
+footer a {
+    color: var(--oscuro);
+}

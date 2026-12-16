@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de elementos - JS</title>
+    <link rel="stylesheet" href="../css/gestion.css">
+</head>
+<body>
+    <header>
+        <h1>Zoo de colores</h1>
+        <p>Gestión de elementos con JavaScript · <a href="../index.html">Volver al inicio</a></p>
+    </header>
+
+    <main>
+        <h2>Formulario</h2>
+        <form class="formulario" id="formulario">
+            <label for="color">Selecciona un color:</label>
+            <input type="color" id="color" value="#e9a23b">
+            <button type="button" id="btnColor">Cambiar color de fondo</button>
+            <button type="button" id="btnAnadir">Añadir más elementos</button>
+            <button type="button" id="btnReset" class="secundario">Resetear</button>
+        </form>
+
+        <h2>Elementos</h2>
+        <div id="elementos"></div>
+    </main>
+
+    <footer>
+        Ignacio Mérida Fernández · Imágenes:
+        <a href="https://github.com/jdecked/twemoji" target="_blank">Twemoji</a> (CC BY 4.0)
+    </footer>
+
+    <script src="../js/tema.js"></script>
+    <script src="gestion.js"></script>
+</body>
+</html>

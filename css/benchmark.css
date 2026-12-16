@@ -1,0 +1,93 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background-color: #e6e8f4;
+    color: #333;
+}
+
+/* Barra superior como la de Human Benchmark */
+nav {
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 24px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+nav a {
+    color: #333;
+    text-decoration: none;
+    margin-right: 18px;
+}
+
+nav a:hover {
+    color: #2b87d1;
+}
+
+/* Zona que se pulsa */
+#pantalla {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+    background-color: #2b87d1;
+    transition: background-color 0.15s;
+}
+
+#pantalla svg {
+    width: 90px;
+    height: 90px;
+    fill: white;
+}
+
+#pantalla h1 {
+    font-size: 3.5rem;
+    font-weight: 400;
+    margin: 16px 0 8px;
+}
+
+#pantalla p {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+/* Estados */
+#pantalla.esperando {
+    background-color: #1c4f7a;
+}
+
+#pantalla.rojo {
+    background-color: #ce2636;
+}
+
+#pantalla.fallo {
+    background-color: #2b87d1;
+}
+
+/* Información de abajo */
+.info {
+    max-width: 700px;
+    margin: 30px auto;
+    background-color: white;
+    border-radius: 8px;
+    padding: 16px 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.info h2 {
+    margin-top: 0;
+}
